@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<nmaprun scanner="nmap" args="nmap -sV -sC -p 21,22,25,80,443,445,3306,3389,8080,8443 -oX sample-scan-conflict.xml 192.168.1.0/24" start="1746200000" startstr="Wed Apr 29 10:00:00 2026" version="7.94" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="10" services="21,22,25,80,443,445,3306,3389,8080,8443"/>
+<verbose level="0"/>
+<debugging level="0"/>
+
+<!-- Host 1: Same IP as sample-scan.xml — 443 now filtered, 3306 now open, 8080 closed, new port 8443 open -->
+<host starttime="1746200010" endtime="1746200045">
+  <status state="up" reason="echo-reply" reason_ttl="64"/>
+  <address addr="192.168.1.10" addrtype="ipv4"/>
+  <address addr="00:0C:29:AA:BB:CC" addrtype="mac" vendor="VMware"/>
+  <hostnames>
+    <hostname name="webserver.local" type="PTR"/>
+  </hostnames>
+  <ports>
+    <port protocol="tcp" portid="22">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="ssh" product="OpenSSH" version="9.2p1 Ubuntu 3ubuntu0.1" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10">
+        <cpe>cpe:/a:openbsd:openssh:9.2p1</cpe>
+      </service>
+      <script id="ssh-hostkey" output="&#xa;  2048 3d:4d:b5:c2:a1:12:34:56:78:9a:bc:de:f0:12:34:56 (RSA)&#xa;  256 ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89 (ECDSA)"/>
+    </port>
+    <port protocol="tcp" portid="80">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="http" product="nginx" version="1.24.0" method="probed" conf="10">
+        <cpe>cpe:/a:nginx:nginx:1.24.0</cpe>
+      </service>
+      <script id="http-title" output="Welcome to nginx!"/>
+      <script id="http-server-header" output="nginx/1.24.0 (Ubuntu)"/>
+    </port>
+    <port protocol="tcp" portid="443">
+      <state state="filtered" reason="no-response" reason_ttl="0"/>
+      <service name="https" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="3306">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="mysql" product="MySQL" version="8.0.36" method="probed" conf="10">
+        <cpe>cpe:/a:mysql:mysql:8.0.36</cpe>
+      </service>
+      <script id="mysql-info" output="&#xa;  Protocol: 10&#xa;  Version: 8.0.36&#xa;  Thread ID: 17&#xa;  Capabilities flags: 65535&#xa;  Status: Autocommit"/>
+    </port>
+    <port protocol="tcp" portid="8080">
+      <state state="closed" reason="rst" reason_ttl="64"/>
+      <service name="http-alt" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="8443">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="https-alt" product="nginx" version="1.24.0" tunnel="ssl" method="probed" conf="10"/>
+      <script id="ssl-cert" output="Subject: commonName=webserver.local&#xa;Not valid before: 2026-01-01T00:00:00&#xa;Not valid after:  2027-12-31T23:59:59"/>
+    </port>
+  </ports>
+  <times srtt="300" rttvar="140" to="100000"/>
+</host>
+
+<!-- Host 2: Same IP as sample-scan.xml — 80 now open, 3389 now filtered, 8443 now open -->
+<host starttime="1746200050" endtime="1746200085">
+  <status state="up" reason="echo-reply" reason_ttl="128"/>
+  <address addr="192.168.1.20" addrtype="ipv4"/>
+  <address addr="00:50:56:BB:CC:DD" addrtype="mac" vendor="VMware"/>
+  <hostnames>
+    <hostname name="winbox.local" type="PTR"/>
+  </hostnames>
+  <ports>
+    <port protocol="tcp" portid="80">
+      <state state="open" reason="syn-ack" reason_ttl="128"/>
+      <service name="http" product="Microsoft IIS" version="10.0" method="probed" conf="10">
+        <cpe>cpe:/a:microsoft:internet_information_services:10.0</cpe>
+      </service>
+      <script id="http-title" output="IIS Windows Server"/>
+      <script id="http-server-header" output="Microsoft-IIS/10.0"/>
+    </port>
+    <port protocol="tcp" portid="445">
+      <state state="open" reason="syn-ack" reason_ttl="128"/>
+      <service name="microsoft-ds" product="Windows Server 2019" extrainfo="workgroup: WORKGROUP" ostype="Windows" method="probed" conf="10">
+        <cpe>cpe:/o:microsoft:windows_server_2019</cpe>
+      </service>
+      <script id="smb-security-mode" output="&#xa;  account_used: guest&#xa;  authentication_level: user&#xa;  challenge_response: supported&#xa;  message_signing: required"/>
+      <script id="smb2-security-mode" output="&#xa;  3:1:1:&#xa;    Message signing enabled and required"/>
+    </port>
+    <port protocol="tcp" portid="3389">
+      <state state="filtered" reason="no-response" reason_ttl="0"/>
+      <service name="ms-wbt-server" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="8443">
+      <state state="open" reason="syn-ack" reason_ttl="128"/>
+      <service name="https-alt" product="Microsoft IIS" version="10.0" tunnel="ssl" method="probed" conf="10"/>
+      <script id="http-title" output="IIS Windows Server (SSL)"/>
+    </port>
+  </ports>
+  <times srtt="400" rttvar="190" to="100000"/>
+</host>
+
+<!-- Host 3: Same IP as sample-scan.xml — FTP closed, MySQL filtered, new port 8080 open -->
+<host starttime="1746200090" endtime="1746200115">
+  <status state="up" reason="echo-reply" reason_ttl="64"/>
+  <address addr="192.168.1.30" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="mail.local" type="PTR"/>
+  </hostnames>
+  <ports>
+    <port protocol="tcp" portid="21">
+      <state state="closed" reason="rst" reason_ttl="64"/>
+      <service name="ftp" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="22">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="ssh" product="OpenSSH" version="7.9p1 Debian 10+deb10u4" extrainfo="protocol 2.0" ostype="Linux" method="probed" conf="10">
+        <cpe>cpe:/a:openbsd:openssh:7.9p1</cpe>
+      </service>
+    </port>
+    <port protocol="tcp" portid="25">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="smtp" product="Postfix smtpd" method="probed" conf="10"/>
+      <script id="smtp-commands" output="mail.local, PIPELINING, SIZE 10240000, STARTTLS, ENHANCEDSTATUSCODES, 8BITMIME, DSN"/>
+    </port>
+    <port protocol="tcp" portid="80">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="http" product="Apache httpd" version="2.4.57" method="probed" conf="10"/>
+      <script id="http-title" output="Roundcube Webmail :: Welcome to Roundcube Webmail"/>
+    </port>
+    <port protocol="tcp" portid="443">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="https" product="Apache httpd" version="2.4.57" tunnel="ssl" method="probed" conf="10"/>
+      <script id="ssl-cert" output="Subject: commonName=mail.local&#xa;Not valid before: 2026-01-01T00:00:00&#xa;Not valid after:  2027-12-31T23:59:59"/>
+    </port>
+    <port protocol="tcp" portid="3306">
+      <state state="filtered" reason="no-response" reason_ttl="0"/>
+      <service name="mysql" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="8080">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="http-alt" product="Roundcube" version="1.6.5" method="probed" conf="10"/>
+      <script id="http-title" output="Roundcube Admin Panel"/>
+    </port>
+  </ports>
+  <times srtt="275" rttvar="115" to="100000"/>
+</host>
+
+<!-- Host 4: New IP not in sample-scan.xml -->
+<host starttime="1746200120" endtime="1746200140">
+  <status state="up" reason="echo-reply" reason_ttl="64"/>
+  <address addr="192.168.1.50" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="devbox.local" type="PTR"/>
+  </hostnames>
+  <ports>
+    <port protocol="tcp" portid="22">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="ssh" product="OpenSSH" version="9.3p1" method="probed" conf="10"/>
+    </port>
+    <port protocol="tcp" portid="3000">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="http" product="Node.js" extrainfo="Express framework" method="probed" conf="10"/>
+      <script id="http-title" output="Dev App — Dashboard"/>
+    </port>
+    <port protocol="tcp" portid="5432">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="postgresql" product="PostgreSQL" version="15.4" method="probed" conf="10">
+        <cpe>cpe:/a:postgresql:postgresql:15.4</cpe>
+      </service>
+    </port>
+  </ports>
+  <times srtt="290" rttvar="130" to="100000"/>
+</host>
+
+<runstats>
+  <finished time="1746200145" timestr="Wed Apr 29 10:02:25 2026" summary="Nmap done at Wed Apr 29 10:02:25 2026; 256 IP addresses (4 hosts up) scanned in 145.00 seconds" elapsed="145.00" exit="success"/>
+  <hosts up="4" down="252" total="256"/>
+</runstats>
+
+</nmaprun>

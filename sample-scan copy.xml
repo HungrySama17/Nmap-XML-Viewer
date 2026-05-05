@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<nmaprun scanner="nmap" args="nmap -sV -sC -p 21,22,25,80,443,445,3306,3389,8080,8443 -oX sample-scan.xml 192.168.1.0/24" start="1745000000" startstr="Thu Apr 17 10:00:00 2025" version="7.94" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="10" services="21,22,25,80,443,445,3306,3389,8080,8443"/>
+<verbose level="0"/>
+<debugging level="0"/>
+
+<!-- Host 1: Web + SSH server -->
+<host starttime="1745000010" endtime="1745000045">
+  <status state="up" reason="echo-reply" reason_ttl="64"/>
+  <address addr="192.168.1.10" addrtype="ipv4"/>
+  <address addr="00:0C:29:AA:BB:CC" addrtype="mac" vendor="VMware"/>
+  <hostnames>
+    <hostname name="webserver.local" type="PTR"/>
+  </hostnames>
+  <ports>
+    <port protocol="tcp" portid="22">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="ssh" product="OpenSSH" version="8.9p1 Ubuntu 3ubuntu0.6" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10">
+        <cpe>cpe:/a:openbsd:openssh:8.9p1</cpe>
+      </service>
+      <script id="ssh-hostkey" output="&#xa;  2048 3d:4d:b5:c2:a1:12:34:56:78:9a:bc:de:f0:12:34:56 (RSA)&#xa;  256 ab:cd:ef:01:23:45:67:89:ab:cd:ef:01:23:45:67:89 (ECDSA)&#xa;  256 01:23:45:67:89:ab:cd:ef:01:23:45:67:89:ab:cd:ef (ED25519)">
+        <table key="2048">
+          <elem key="type">ssh-rsa</elem>
+          <elem key="bits">2048</elem>
+          <elem key="fingerprint">3d4db5c2a1123456789abcdef01234567</elem>
+          <elem key="key">AAAAB3NzaC1yc2EAAAADAQABAAABgQC...</elem>
+        </table>
+      </script>
+      <script id="ssh2-enum-algos" output="&#xa;  kex_algorithms: (8)&#xa;      curve25519-sha256&#xa;      ecdh-sha2-nistp256&#xa;      diffie-hellman-group14-sha256&#xa;  server_host_key_algorithms: (4)&#xa;      rsa-sha2-512&#xa;      rsa-sha2-256&#xa;  encryption_algorithms: (6)&#xa;      chacha20-poly1305@openssh.com&#xa;      aes128-ctr&#xa;      aes256-ctr">
+        <table key="kex_algorithms">
+          <elem>curve25519-sha256</elem>
+          <elem>ecdh-sha2-nistp256</elem>
+          <elem>diffie-hellman-group14-sha256</elem>
+        </table>
+        <table key="encryption_algorithms">
+          <elem>chacha20-poly1305@openssh.com</elem>
+          <elem>aes128-ctr</elem>
+          <elem>aes256-ctr</elem>
+        </table>
+      </script>
+    </port>
+    <port protocol="tcp" portid="80">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="http" product="Apache httpd" version="2.4.55" extrainfo="(Ubuntu)" method="probed" conf="10">
+        <cpe>cpe:/a:apache:http_server:2.4.55</cpe>
+      </service>
+      <script id="http-title" output="Site doesn&apos;t have a title (text/html)."/>
+      <script id="http-server-header" output="Apache/2.4.55 (Ubuntu)"/>
+      <script id="http-methods" output="&#xa;  Supported Methods: GET POST OPTIONS HEAD">
+        <table>
+          <elem>GET</elem>
+          <elem>POST</elem>
+          <elem>OPTIONS</elem>
+          <elem>HEAD</elem>
+        </table>
+      </script>
+      <script id="http-robots.txt" output="1 disallowed entry&#xa;  /admin"/>
+    </port>
+    <port protocol="tcp" portid="443">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="https" product="Apache httpd" version="2.4.55" extrainfo="(Ubuntu)" tunnel="ssl" method="probed" conf="10">
+        <cpe>cpe:/a:apache:http_server:2.4.55</cpe>
+      </service>
+      <script id="http-title" output="Apache2 Ubuntu Default Page: It works"/>
+      <script id="ssl-cert" output="Subject: commonName=webserver.local/organizationName=Home Lab/countryName=US&#xa;Issuer: commonName=webserver.local/organizationName=Home Lab/countryName=US&#xa;Public Key type: rsa&#xa;Public Key bits: 2048&#xa;Signature Algorithm: sha256WithRSAEncryption&#xa;Not valid before: 2024-01-01T00:00:00&#xa;Not valid after:  2025-12-31T23:59:59&#xa;MD5:   aa:bb:cc:dd:ee:ff:00:11:22:33:44:55:66:77:88:99&#xa;SHA-1: 11:22:33:44:55:66:77:88:99:aa:bb:cc:dd:ee:ff:00:11:22:33:44">
+        <table key="subject">
+          <elem key="commonName">webserver.local</elem>
+          <elem key="organizationName">Home Lab</elem>
+          <elem key="countryName">US</elem>
+        </table>
+        <table key="issuer">
+          <elem key="commonName">webserver.local</elem>
+        </table>
+        <table key="validity">
+          <elem key="notBefore">2024-01-01T00:00:00</elem>
+          <elem key="notAfter">2025-12-31T23:59:59</elem>
+        </table>
+      </script>
+      <script id="ssl-enum-ciphers" output="&#xa;  TLSv1.2:&#xa;    ciphers:&#xa;      TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 - A&#xa;      TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 - A&#xa;      TLS_RSA_WITH_AES_128_CBC_SHA256 - C&#xa;    compressors:&#xa;      NULL&#xa;    cipher preference: server&#xa;  TLSv1.3:&#xa;    ciphers:&#xa;      TLS_AKE_WITH_AES_128_GCM_SHA256 - A&#xa;    cipher preference: server&#xa;  least strength: C"/>
+    </port>
+    <port protocol="tcp" portid="3306">
+      <state state="filtered" reason="no-response" reason_ttl="0"/>
+      <service name="mysql" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="8080">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="http-alt" product="Apache Tomcat" version="9.0.83" method="probed" conf="10">
+        <cpe>cpe:/a:apache:tomcat:9.0.83</cpe>
+      </service>
+      <script id="http-title" output="Apache Tomcat/9.0.83"/>
+      <script id="http-favicon" output="Apache Tomcat"/>
+      <script id="http-methods" output="&#xa;  Supported Methods: GET HEAD POST PUT DELETE OPTIONS">
+        <table>
+          <elem>GET</elem>
+          <elem>HEAD</elem>
+          <elem>POST</elem>
+          <elem>PUT</elem>
+          <elem>DELETE</elem>
+          <elem>OPTIONS</elem>
+        </table>
+      </script>
+    </port>
+  </ports>
+  <os>
+    <osmatch name="Linux 5.4" accuracy="95" line="12345">
+      <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="5.X" accuracy="95">
+        <cpe>cpe:/o:linux:linux_kernel:5.4</cpe>
+      </osclass>
+    </osmatch>
+  </os>
+  <uptime seconds="86400" lastboot="Wed Apr 16 10:00:00 2025"/>
+  <times srtt="312" rttvar="150" to="100000"/>
+</host>
+
+<!-- Host 2: Windows / SMB / RDP -->
+<host starttime="1745000050" endtime="1745000090">
+  <status state="up" reason="echo-reply" reason_ttl="128"/>
+  <address addr="192.168.1.20" addrtype="ipv4"/>
+  <address addr="00:50:56:BB:CC:DD" addrtype="mac" vendor="VMware"/>
+  <hostnames>
+    <hostname name="winbox.local" type="PTR"/>
+  </hostnames>
+  <ports>
+    <port protocol="tcp" portid="80">
+      <state state="closed" reason="rst" reason_ttl="128"/>
+      <service name="http" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="445">
+      <state state="open" reason="syn-ack" reason_ttl="128"/>
+      <service name="microsoft-ds" product="Windows Server 2019" extrainfo="workgroup: WORKGROUP" ostype="Windows" method="probed" conf="10">
+        <cpe>cpe:/o:microsoft:windows_server_2019</cpe>
+      </service>
+      <script id="smb-security-mode" output="&#xa;  account_used: guest&#xa;  authentication_level: user&#xa;  challenge_response: supported&#xa;  message_signing: disabled (dangerous, but default)">
+        <elem key="account_used">guest</elem>
+        <elem key="authentication_level">user</elem>
+        <elem key="challenge_response">supported</elem>
+        <elem key="message_signing">disabled</elem>
+      </script>
+      <script id="smb2-security-mode" output="&#xa;  3:1:1:&#xa;    Message signing enabled but not required"/>
+      <script id="smb2-time" output="&#xa;  date: 2025-04-17T10:01:30&#xa;  start_date: 2025-04-10T08:00:00">
+        <elem key="date">2025-04-17T10:01:30</elem>
+        <elem key="start_date">2025-04-10T08:00:00</elem>
+      </script>
+      <script id="smb-os-discovery" output="&#xa;  OS: Windows Server 2019 Standard 17763 (Windows Server 2019 Standard 6.3)&#xa;  OS CPE: cpe:/o:microsoft:windows_server_2019&#xa;  Computer name: WINBOX&#xa;  NetBIOS computer name: WINBOX\x00&#xa;  Workgroup: WORKGROUP\x00&#xa;  System time: 2025-04-17T10:01:30+00:00">
+        <elem key="os">Windows Server 2019 Standard</elem>
+        <elem key="Computer name">WINBOX</elem>
+        <elem key="Workgroup">WORKGROUP</elem>
+      </script>
+    </port>
+    <port protocol="tcp" portid="3389">
+      <state state="open" reason="syn-ack" reason_ttl="128"/>
+      <service name="ms-wbt-server" product="Microsoft Terminal Services" ostype="Windows" method="probed" conf="10">
+        <cpe>cpe:/a:microsoft:terminal_services</cpe>
+      </service>
+      <script id="rdp-enum-encryption" output="&#xa;  Security layer&#xa;    CredSSP (NLA): SUCCESS&#xa;    RDP Encryption: SUCCESS&#xa;  RDP Protocol Version:  RDP 10.x"/>
+      <script id="rdp-vuln-ms12-020" output="&#xa;  MS12-020 Remote Desktop Protocol Denial Of Service Vulnerability&#xa;  State: VULNERABLE&#xa;  Risk factor: Medium&#xa;  Description: Remote Desktop Protocol vulnerability exists in the way that the affected OS handles RDP packets. An unauthenticated remote attacker could leverage this vulnerability to cause the affected system to become unresponsive.&#xa;  References: https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2012-0152">
+        <elem key="title">MS12-020 Remote Desktop Protocol DoS Vulnerability</elem>
+        <elem key="state">VULNERABLE</elem>
+        <elem key="risk">Medium</elem>
+      </script>
+      <script id="ssl-cert" output="Subject: commonName=WINBOX&#xa;Issuer: commonName=WINBOX&#xa;Public Key type: rsa&#xa;Public Key bits: 2048&#xa;Not valid before: 2025-01-01T00:00:00&#xa;Not valid after:  2025-12-31T23:59:59"/>
+    </port>
+    <port protocol="tcp" portid="8443">
+      <state state="filtered" reason="no-response" reason_ttl="0"/>
+      <service name="https-alt" method="table" conf="3"/>
+    </port>
+  </ports>
+  <os>
+    <osmatch name="Windows Server 2019" accuracy="97" line="67890">
+      <osclass type="general purpose" vendor="Microsoft" osfamily="Windows" osgen="2019" accuracy="97">
+        <cpe>cpe:/o:microsoft:windows_server_2019</cpe>
+      </osclass>
+    </osmatch>
+  </os>
+  <times srtt="412" rttvar="200" to="100000"/>
+</host>
+
+<!-- Host 3: Mail server -->
+<host starttime="1745000095" endtime="1745000120">
+  <status state="up" reason="echo-reply" reason_ttl="64"/>
+  <address addr="192.168.1.30" addrtype="ipv4"/>
+  <hostnames>
+    <hostname name="mail.local" type="PTR"/>
+  </hostnames>
+  <ports>
+    <port protocol="tcp" portid="21">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="ftp" product="vsftpd" version="3.0.5" method="probed" conf="10">
+        <cpe>cpe:/a:vsftpd:vsftpd:3.0.5</cpe>
+      </service>
+      <script id="ftp-anon" output="Anonymous FTP login allowed (FTP code 230)"/>
+      <script id="ftp-bounce" output="no bounce to &apos;10.0.0.1:80&apos;"/>
+      <script id="ftp-syst" output="&#xa;  STAT:&#xa;  FTP server status:&#xa;       Connected to 192.168.1.100&#xa;       Logged in as ftp&#xa;       TYPE: ASCII&#xa;       No session bandwidth limit&#xa;       Session timeout in seconds is 300&#xa;       Control connection is plain text&#xa;       Data connections will be plain text&#xa;       At session startup, client count was 1&#xa;       vsFTPd 3.0.5 - secure, fast, stable&#xa;  End of status"/>
+    </port>
+    <port protocol="tcp" portid="25">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="smtp" product="Postfix smtpd" method="probed" conf="10">
+        <cpe>cpe:/a:postfix:postfix</cpe>
+      </service>
+      <script id="smtp-commands" output="mail.local, PIPELINING, SIZE 10240000, VRFY, ETRN, STARTTLS, ENHANCEDSTATUSCODES, 8BITMIME, DSN, SMTPUTF8">
+        <elem>PIPELINING</elem>
+        <elem>SIZE 10240000</elem>
+        <elem>VRFY</elem>
+        <elem>STARTTLS</elem>
+        <elem>ENHANCEDSTATUSCODES</elem>
+        <elem>8BITMIME</elem>
+      </script>
+      <script id="smtp-open-relay" output="&#xa;  Server is an open relay! (14/16 tests)&#xa;  MAIL FROM:&lt;relaytest@DOMAIN&gt; RCPT TO:&lt;relaytest@example.net&gt;&#xa;  MAIL FROM:&lt;&gt; RCPT TO:&lt;relaytest@example.net&gt;"/>
+      <script id="ssl-cert" output="Subject: commonName=mail.local&#xa;Not valid before: 2024-06-01T00:00:00&#xa;Not valid after:  2026-05-31T23:59:59"/>
+    </port>
+    <port protocol="tcp" portid="22">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="ssh" product="OpenSSH" version="7.9p1 Debian 10+deb10u4" extrainfo="protocol 2.0" ostype="Linux" method="probed" conf="10">
+        <cpe>cpe:/a:openbsd:openssh:7.9p1</cpe>
+      </service>
+      <script id="ssh-hostkey" output="&#xa;  2048 de:ad:be:ef:12:34:56:78:9a:bc:de:f0:12:34:56:78 (RSA)&#xa;  256 ca:fe:ba:be:01:23:45:67:89:ab:cd:ef:01:23:45:67 (ECDSA)"/>
+    </port>
+    <port protocol="tcp" portid="80">
+      <state state="closed" reason="rst" reason_ttl="64"/>
+      <service name="http" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="443">
+      <state state="closed" reason="rst" reason_ttl="64"/>
+      <service name="https" method="table" conf="3"/>
+    </port>
+    <port protocol="tcp" portid="3306">
+      <state state="open" reason="syn-ack" reason_ttl="64"/>
+      <service name="mysql" product="MySQL" version="8.0.35" extrainfo="MySQL Community Server - GPL" method="probed" conf="10">
+        <cpe>cpe:/a:mysql:mysql:8.0.35</cpe>
+      </service>
+      <script id="mysql-info" output="&#xa;  Protocol: 10&#xa;  Version: 8.0.35&#xa;  Thread ID: 42&#xa;  Capabilities flags: 65535&#xa;  Some Capabilities: Speaks41ProtocolNew, SupportsTransactions, Support41Auth&#xa;  Status: Autocommit&#xa;  Salt: abcdefghijABCDEFGHIJ"/>
+      <script id="mysql-empty-password" output="root account has empty password"/>
+      <script id="mysql-databases" output="&#xa;  information_schema&#xa;  mysql&#xa;  performance_schema&#xa;  wordpress_db&#xa;  phpmyadmin"/>
+    </port>
+  </ports>
+  <os>
+    <osmatch name="Linux 4.19" accuracy="93" line="11111">
+      <osclass type="general purpose" vendor="Linux" osfamily="Linux" osgen="4.X" accuracy="93">
+        <cpe>cpe:/o:linux:linux_kernel:4.19</cpe>
+      </osclass>
+    </osmatch>
+  </os>
+  <times srtt="280" rttvar="120" to="100000"/>
+</host>
+
+<runstats>
+  <finished time="1745000130" timestr="Thu Apr 17 10:02:10 2025" summary="Nmap done at Thu Apr 17 10:02:10 2025; 256 IP addresses (3 hosts up) scanned in 130.00 seconds" elapsed="130.00" exit="success"/>
+  <hosts up="3" down="253" total="256"/>
+</runstats>
+
+</nmaprun>
